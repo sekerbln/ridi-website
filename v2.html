@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIDI – Schmuck vom Mongolischen Plateau</title>
+<meta name="description" content="Handgefertigter Schmuck aus Sterlingsilber, Naturstein und Webkunst – vom Mongolischen Plateau.">
+<link rel="icon" type="image/png" href="images/logo-white.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0A0A; --bg2:#121211; --ink:#EDEBE5; --mute:#A3A098; --line:#2A2927;
+  --display:'Oswald','Arial Narrow',sans-serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-weight:300;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+[hidden]{display:none!important}
+[id]{scroll-margin-top:70px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.display{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.01em;line-height:1.05;margin:0}
+.eyebrow{font-family:var(--display);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin:0 0 14px}
+
+/* Header */
+.hdr{position:fixed;inset:0 0 auto 0;z-index:20;transition:background .3s}
+.hdr.solid{background:rgba(10,10,10,.92);backdrop-filter:blur(6px)}
+.hdr-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:14px 32px}
+.nav{display:flex;gap:30px;font-family:var(--display);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.nav a{text-decoration:none;opacity:.85;padding:10px 0}
+.nav a:hover{opacity:1}
+.brand{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none}
+.brand-row{display:flex;align-items:center;gap:10px}
+.brand img{height:30px;width:auto}
+.brand b{font-family:var(--display);font-weight:500;font-size:22px;letter-spacing:.32em;padding-left:.32em}
+.brand small{font-family:var(--display);font-size:9px;letter-spacing:.42em;color:var(--mute)}
+.icons{display:flex;justify-content:flex-end;gap:4px}
+.icon-btn{width:44px;height:44px;display:inline-grid;place-items:center;background:none;border:0;color:var(--ink);cursor:pointer;position:relative}
+.icon-btn svg{width:19px;height:19px}
+.badge{position:absolute;top:6px;right:5px;min-width:16px;height:16px;border-radius:8px;background:var(--ink);color:var(--bg);font:500 10px/16px var(--body);text-align:center;padding:0 4px}
+.menu-btn{display:none}
+
+/* Hero */
+.hero{position:relative;height:100vh;min-height:560px;max-height:980px;overflow:hidden;background:#000}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35) contrast(1.08) brightness(.62);transform:scale(1.04);transition:transform 8s ease}
+.slide.on img{transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 60%,rgba(10,10,10,1) 100%)}
+.hero-txt{position:absolute;inset:0;z-index:2;display:grid;place-items:center;text-align:center;padding:0 24px}
+.hero-txt h1{font-size:clamp(40px,6.4vw,92px);font-weight:400}
+.hero-txt p{margin:18px auto 0;max-width:520px;color:#D6D3CC;font-size:16px}
+.dots{position:absolute;z-index:3;right:32px;bottom:28px;display:flex;gap:4px}
+.dots button{width:28px;height:28px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.dots button::before{content:"";width:7px;height:7px;border-radius:50%;background:rgba(237,235,229,.35)}
+.dots button[aria-current="true"]::before{background:var(--ink);box-shadow:0 0 0 3px rgba(237,235,229,.25)}
+
+/* Section heads */
+.sec{padding:110px 0}
+.sec-head{text-align:center;margin-bottom:54px}
+.sec-head h2{font-size:clamp(30px,3.4vw,44px)}
+
+/* Collection grid */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 28px}
+.tile{text-decoration:none;display:block}
+.tile .ph{aspect-ratio:1/1;overflow:hidden;background:#000}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease,filter .8s ease;filter:brightness(.92)}
+.tile:hover img{transform:scale(1.05);filter:brightness(1.05)}
+.tile .cap{display:flex;justify-content:center;align-items:baseline;gap:12px;margin-top:16px;font-family:var(--display);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.tile .cap span{color:var(--mute);letter-spacing:.08em}
+.filters{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:-22px 0 46px}
+.filters button{min-height:40px;padding:0 18px;background:none;border:1px solid var(--line);color:var(--mute);font-family:var(--display);font-size:12px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.filters button[aria-pressed="true"]{border-color:var(--ink);color:var(--ink)}
+
+/* Soul row */
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.soul .ph{aspect-ratio:1/1;overflow:hidden}
+.soul img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+.soul h3{margin:16px 0 6px;font-family:var(--display);font-weight:500;font-size:14px;letter-spacing:.14em;text-transform:uppercase;text-align:center}
+.soul p{margin:0;color:var(--mute);font-size:13px;text-align:center}
+
+/* Split blocks */
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:80px;align-items:center}
+.split.rev .media{order:2}
+.split .media{aspect-ratio:5/6;overflow:hidden}
+.split .media img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12) brightness(.9)}
+.split h2{font-size:clamp(26px,2.6vw,34px);margin-bottom:22px}
+.split p{color:#C9C6BE;font-size:14.5px;margin:0 0 14px;max-width:440px}
+.pill{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 8px 0 20px;margin-top:14px;border-radius:999px;background:#1E1D1B;border:1px solid var(--line);text-decoration:none;font-family:var(--display);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.pill i{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-style:normal}
+.pill:hover{border-color:var(--mute)}
+
+/* Parallax band */
+.band{height:62vh;min-height:360px;background:url(images/steppe.jpg) center/cover fixed;filter:grayscale(1) brightness(.55);position:relative}
+.band-txt{height:62vh;min-height:360px;margin-top:-62vh;position:relative;display:grid;place-items:center;text-align:center;padding:0 24px}
+.band-txt p{font-family:var(--display);font-size:clamp(22px,2.6vw,36px);text-transform:uppercase;letter-spacing:.02em;line-height:1.25;max-width:900px;margin:0}
+@media (max-height:500px),(hover:none){.band{background-attachment:scroll}}
+
+/* Info list */
+.facts{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:2px;font-size:14px;color:#C9C6BE}
+
+/* Form */
+.signup{max-width:520px;margin:0 auto;text-align:center}
+.signup h2{font-size:clamp(20px,2vw,26px)}
+.signup .sub{margin:10px 0 34px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.signup form{display:flex;flex-direction:column;gap:12px;text-align:left}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.field input,.field select{width:100%;min-height:46px;padding:0 14px;background:#F4F2EE;border:1px solid #F4F2EE;color:#111;font:400 14px var(--body)}
+.field input::placeholder{color:#6B6862}
+.field input:focus,.field select:focus{outline:2px solid var(--ink);outline-offset:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#C9C6BE;margin-top:4px}
+.check input{width:18px;height:18px;margin:2px 0 0;accent-color:#EDEBE5;flex:none}
+.submit{min-height:50px;margin-top:6px;background:#CFCBC3;color:#111;border:0;font-family:var(--display);font-size:13px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.submit:hover{background:var(--ink)}
+.thanks{padding:40px 0}
+.thanks h3{font-family:var(--display);font-weight:500;font-size:26px;text-transform:uppercase;margin:0 0 10px}
+
+/* Footer */
+.ftr{border-top:1px solid var(--line);padding:46px 0 34px;font-size:13px;color:var(--mute)}
+.ftr-top{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.ftr a{text-decoration:none}
+.ftr a:hover{color:var(--ink)}
+.ftr nav{display:flex;gap:30px;flex-wrap:wrap;font-family:var(--display);letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+.ftr-bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:34px;font-size:12px}
+
+/* Mobile drawer */
+.drawer{position:fixed;inset:0;z-index:30;background:rgba(10,10,10,.98);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+.drawer a{font-family:var(--display);font-size:26px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.drawer .close{position:absolute;top:14px;right:18px}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.slide,.slide img{transition:none}}
+
+@media (max-width:900px){
+  .nav{display:none}.menu-btn{display:inline-grid}
+  .hdr-in{padding:10px 14px}
+  .grid3{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tile .cap{flex-direction:column;align-items:center;gap:2px;text-align:center;font-size:12px}
+  .split,.split.rev{grid-template-columns:1fr;gap:36px}
+  .split.rev .media{order:0}
+  .sec{padding:80px 0}
+  .wrap{padding:0 20px}
+}
+@media (max-width:480px){.row2{grid-template-columns:1fr}.icon-hide{display:none}}
+</style>
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <div style="display:flex;align-items:center">
+      <button class="icon-btn menu-btn" id="menuOpen" aria-label="Menü öffnen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a href="#top">Startseite</a>
+        <a href="#kollektion">Kollektion</a>
+        <a href="#ueber-uns">Über uns</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+    </div>
+    <a href="#top" class="brand" aria-label="RIDI Startseite">
+      <span class="brand-row"><img src="images/logo-white.png" alt=""><b>RIDI</b></span>
+      <small>MONGOLIAN PLATEAU</small>
+    </a>
+    <div class="icons">
+      <button class="icon-btn icon-hide" aria-label="Suche">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+      </button>
+      <button class="icon-btn icon-hide" aria-label="Konto">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/></svg>
+      </button>
+      <button class="icon-btn" aria-label="Warenkorb, 0 Artikel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <button class="icon-btn close" id="menuClose" aria-label="Menü schließen">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <a href="#top">Startseite</a>
+  <a href="#kollektion">Kollektion</a>
+  <a href="#ueber-uns">Über uns</a>
+  <a href="#kontakt">Kontakt</a>
+</div>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="top" aria-label="Einführung">
+  <div class="slide on"><img src="images/hero.jpg" alt=""></div>
+  <div class="slide"><img src="images/finishing.jpg" alt=""></div>
+  <div class="slide"><img src="images/horses.jpg" alt=""></div>
+  <div class="hero-txt">
+    <div>
+      <h1 class="display">Die Wildnis tragen</h1>
+      <p>Handgefertigter Schmuck vom Mongolischen Plateau.</p>
+    </div>
+  </div>
+  <div class="dots" role="group" aria-label="Bild auswählen">
+    <button aria-label="Bild 1" aria-current="true"></button>
+    <button aria-label="Bild 2" aria-current="false"></button>
+    <button aria-label="Bild 3" aria-current="false"></button>
+  </div>
+</section>
+
+<!-- KOLLEKTION -->
+<section class="sec" id="kollektion">
+  <div class="wrap">
+    <div class="sec-head rv"><h2 class="display">Kollektion</h2></div>
+    <div class="filters rv" role="group" aria-label="Kollektion filtern">
+      <button aria-pressed="true" data-f="alle">Alle</button>
+      <button aria-pressed="false" data-f="ring">Ringe</button>
+      <button aria-pressed="false" data-f="kette">Ketten</button>
+      <button aria-pressed="false" data-f="armband">Armbänder</button>
+    </div>
+    <div class="grid3">
+      <a href="#kontakt" class="tile rv" data-cat="ring"><div class="ph"><img src="images/p18.jpg" alt="Silberring mit gewebter Struktur" loading="lazy"></div><div class="cap">Gewebter Ring <span>€ 189</span></div></a>
+      <a href="#kontakt" class="tile rv" data-cat="ring"><div class="ph"><img src="images/p19.jpg" alt="Silberring mit fließendem Wellenmotiv" loading="lazy"></div><div class="cap">Wellenring <span>€ 245</span></div></a>
+      <a href="#kontakt" class="tile rv" data-cat="ring"><div class="ph"><img src="images/p20.jpg" alt="Silberring mit drei verschlungenen Spiralen" loading="lazy"></div><div class="cap">Spiralring <span>€ 290</span></div></a>
+      <a href="#kontakt" class="tile rv" data-cat="kette"><div class="ph"><img src="images/p23.jpg" alt="Gewebte Halskette mit Silberanhänger" loading="lazy"></div><div class="cap">Silberanhänger <span>€ 480</span></div></a>
+      <a href="#kontakt" class="tile rv" data-cat="kette"><div class="ph"><img src="images/p22.jpg" alt="Halskette mit bunten Natursteinperlen" loading="lazy"></div><div class="cap">Steppen-Halskette <span>€ 620</span></div></a>
+      <a href="#kontakt" class="tile rv" data-cat="armband"><div class="ph"><img src="images/p21.jpg" alt="Breites, modulares Silberarmband" loading="lazy"></div><div class="cap">Kombinationsarmband <span>€ 1.750</span></div></a>
+      <a href="#kontakt" class="tile rv" data-cat="armband"><div class="ph"><img src="images/p24.jpg" alt="Silbernes Gliederarmband" loading="lazy" style="filter:grayscale(1) brightness(.88)"></div><div class="cap">Gliederarmband <span>€ 540</span></div></a>
+      <a href="#kontakt" class="tile rv" data-cat="armband"><div class="ph"><img src="images/p25.jpg" alt="Armband mit Silberperlen an Lederband" loading="lazy"></div><div class="cap">Silberelemente <span>€ 720</span></div></a>
+      <a href="#kontakt" class="tile rv" data-cat="kette"><div class="ph"><img src="images/pendant.jpg" alt="Traditioneller Silberschmuck mit Koralle" loading="lazy"></div><div class="cap">Auf Anfrage <span>Unikat</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- SEELE -->
+<section class="sec" id="seele" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head rv"><h2 class="display">Jedes Stück trägt Erinnerung</h2></div>
+    <div class="grid4">
+      <div class="soul rv"><div class="ph"><img src="images/finishing.jpg" alt="Handveredelte Silberoberfläche" loading="lazy"></div><h3>Oberflächen</h3><p>Einzeln von Hand veredelt</p></div>
+      <div class="soul rv"><div class="ph"><img src="images/p22.jpg" alt="Naturstein und Silber" loading="lazy"></div><h3>Materialien</h3><p>Silber, Stein, Rosshaar, Wolle</p></div>
+      <div class="soul rv"><div class="ph"><img src="images/weaving.jpg" alt="Handgewebte Struktur" loading="lazy"></div><h3>Weben</h3><p>Wissen von Hand zu Hand</p></div>
+      <div class="soul rv"><div class="ph"><img src="images/portrait.jpg" alt="Traditionelle Festtracht mit Silberschmuck" loading="lazy" style="object-position:50% 30%"></div><h3>Inspiration</h3><p>Schmuck als Sprache der Identität</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ÜBER UNS -->
+<section class="sec" id="ueber-uns">
+  <div class="wrap split">
+    <div class="media rv"><img src="images/weaving.jpg" alt="Handgewebter, verzierter Pferdesattel" loading="lazy"></div>
+    <div class="rv">
+      <p class="eyebrow">Philosophie — Handwerk</p>
+      <h2 class="display">Über uns</h2>
+      <p>RIDI entstand aus einer Frage: Wie bleibt eine Kultur lebendig, die auf Bewegung statt auf Beständigkeit gebaut ist?</p>
+      <p>Gemeinsam mit traditionellen Kunsthandwerkern der Inneren Mongolei übersetzen wir Symbole, Techniken und Materialien des Mongolischen Plateaus in zeitgenössischen Schmuck – nicht als Relikt, sondern als gelebte Praxis.</p>
+      <a href="#kollektion" class="pill">Kollektion ansehen <i aria-hidden="true">→</i></a>
+    </div>
+  </div>
+</section>
+
+<!-- BAND -->
+<div class="band" role="img" aria-label="Weite Steppenlandschaft"></div>
+<div class="band-txt"><p>Kultur bewahrt man nicht, indem man zurückblickt – sondern indem man sie weiterführt.</p></div>
+
+<!-- MATERIAL -->
+<section class="sec">
+  <div class="wrap split rev">
+    <div class="media rv"><img src="images/portrait.jpg" alt="Frau in traditioneller mongolischer Festtracht mit Silberschmuck" loading="lazy" style="object-position:50% 25%"></div>
+    <div class="rv">
+      <p class="eyebrow">Material — Erinnerung</p>
+      <h2 class="display">Silber als Sprache</h2>
+      <p>Auf dem Mongolischen Plateau war Silberschmuck nie bloße Zierde. Getragen vor allem von Frauen, erzählte er von Familie, Stand und Zugehörigkeit.</p>
+      <p>RIDI führt diese Sprache in handgefertigtem Sterlingsilber fort – ergänzt um Naturstein, Rosshaar, Wolle und Kamelhaar.</p>
+      <a href="#seele" class="pill">Mehr erfahren <i aria-hidden="true">→</i></a>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section class="sec" id="kontakt" style="padding-top:0">
+  <div class="wrap split">
+    <div class="media rv"><img src="images/horses.jpg" alt="Pferde in der Steppe" loading="lazy"></div>
+    <div class="rv">
+      <p class="eyebrow">Atelier — Showroom</p>
+      <h2 class="display">Besuchen Sie uns</h2>
+      <ul class="facts">
+        <li>[STRASSE UND HAUSNUMMER]</li>
+        <li>[PLZ] Berlin</li>
+        <li><a href="tel:[TELEFON]">[TELEFON]</a></li>
+        <li><a href="mailto:[E-MAIL]">[E-MAIL]</a></li>
+        <li style="margin-top:12px">[ÖFFNUNGSZEITEN]</li>
+        <li>oder nach Vereinbarung</li>
+      </ul>
+      <a href="mailto:[E-MAIL]" class="pill">Termin anfragen <i aria-hidden="true">→</i></a>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNUP -->
+<section class="sec" style="padding-top:20px">
+  <div class="wrap">
+    <div class="signup rv">
+      <div id="formWrap">
+        <h2 class="display">Ein Stück Steppe für Sie</h2>
+        <p class="sub">Erfahren Sie als Erste von neuen Kollektionen.</p>
+        <form id="signupForm">
+          <div class="row2">
+            <div class="field"><label class="sr" for="vn">Vorname</label><input id="vn" name="vorname" placeholder="Vorname" autocomplete="given-name" required></div>
+            <div class="field"><label class="sr" for="nn">Nachname</label><input id="nn" name="nachname" placeholder="Nachname" autocomplete="family-name" required></div>
+          </div>
+          <div class="field"><label class="sr" for="em">E-Mail</label><input id="em" type="email" name="email" placeholder="E-Mail" autocomplete="email" required></div>
+          <div class="field"><label class="sr" for="st">Stadt</label><input id="st" name="stadt" placeholder="Stadt (optional)" autocomplete="address-level2"></div>
+          <label class="check"><input type="checkbox" required> <span>Ich möchte über neue Kollektionen informiert werden und habe die <a href="#datenschutz">Datenschutzerklärung</a> gelesen.</span></label>
+          <button class="submit" type="submit">Anmelden</button>
+        </form>
+      </div>
+      <div class="thanks" id="thanks" hidden role="status">
+        <h3>Vielen Dank</h3>
+        <p style="color:#C9C6BE;margin:0">Wir melden uns, sobald die neue Kollektion erscheint.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-top">
+      <nav aria-label="Fußzeile">
+        <a href="#kontakt">Kontakt</a>
+        <a href="#impressum">Impressum</a>
+        <a href="#datenschutz">Datenschutz</a>
+        <a href="#agb">AGB</a>
+      </nav>
+      <a href="https://www.instagram.com/" style="font-family:var(--display);letter-spacing:.12em;text-transform:uppercase;font-size:12px">↗ Folgen Sie uns</a>
+    </div>
+    <div class="ftr-bot">
+      <span>© 2026 RIDI · Zeitgenössischer Schmuck vom Mongolischen Plateau</span>
+      <span>Alle Preise inkl. MwSt.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Header
+var hdr=document.getElementById('hdr');
+function onScroll(){hdr.classList.toggle('solid',window.scrollY>40)}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+// Hero slideshow
+var slides=[].slice.call(document.querySelectorAll('.slide')),dots=[].slice.call(document.querySelectorAll('.dots button')),cur=0,timer;
+function show(i){slides[cur].classList.remove('on');dots[cur].setAttribute('aria-current','false');cur=i;slides[cur].classList.add('on');dots[cur].setAttribute('aria-current','true')}
+function auto(){clearInterval(timer);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(function(){show((cur+1)%slides.length)},6000)}
+dots.forEach(function(d,i){d.addEventListener('click',function(){show(i);auto()})});auto();
+
+// Filter
+var fb=[].slice.call(document.querySelectorAll('.filters button')),tiles=[].slice.call(document.querySelectorAll('.tile'));
+fb.forEach(function(b){b.addEventListener('click',function(){
+  fb.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  tiles.forEach(function(t){t.hidden=!(b.dataset.f==='alle'||t.dataset.cat===b.dataset.f)});
+})});
+
+// Reveal on scroll
+var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+
+// Drawer
+var dr=document.getElementById('drawer');
+document.getElementById('menuOpen').addEventListener('click',function(){dr.hidden=false});
+document.getElementById('menuClose').addEventListener('click',function(){dr.hidden=true});
+dr.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){dr.hidden=true})});
+
+// Signup
+document.getElementById('signupForm').addEventListener('submit',function(e){e.preventDefault();document.getElementById('formWrap').hidden=true;document.getElementById('thanks').hidden=false});
+</script>
+</body>
+</html>
