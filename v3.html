@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIDI – Schmuck vom Mongolischen Plateau</title>
+<meta name="description" content="Handgefertigter Schmuck aus Sterlingsilber, Naturstein und Webkunst – vom Mongolischen Plateau.">
+<link rel="icon" type="image/png" href="images/logo-white.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0B0A; --ink:#EDEBE5; --mute:#A3A098; --line:#2A2927;
+  --paper:#EDEAE3; --paper-ink:#171614; --paper-mute:#5A5750; --paper-line:#CBC7BE;
+  --sans:'Inter',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+[hidden]{display:none!important}
+[id]{scroll-margin-top:72px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+
+/* Type: sans for interface, serif for stories */
+.h-sans{font-family:var(--sans);font-weight:600;text-transform:uppercase;letter-spacing:.04em;line-height:1.1;margin:0}
+.eyebrow{font-family:var(--sans);font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin:0 0 16px}
+.story{font-family:var(--serif);font-weight:300;font-size:19px;line-height:1.7}
+.story-title{font-family:var(--serif);font-weight:300;font-size:clamp(30px,3.4vw,46px);line-height:1.15;margin:0;letter-spacing:-.005em}
+.story-title em{font-style:italic}
+
+/* Header */
+.hdr{position:fixed;inset:0 0 auto 0;z-index:20;transition:background .3s}
+.hdr.solid{background:rgba(11,11,10,.92);backdrop-filter:blur(6px)}
+.hdr-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:14px 32px}
+.nav{display:flex;gap:28px;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.nav a{text-decoration:none;opacity:.85;padding:10px 0}
+.nav a:hover{opacity:1}
+.brand{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none}
+.brand-row{display:flex;align-items:center;gap:10px}
+.brand img{height:30px;width:auto}
+.brand b{font-weight:600;font-size:20px;letter-spacing:.34em;padding-left:.34em}
+.brand small{font-size:9px;letter-spacing:.4em;color:var(--mute)}
+.icons{display:flex;justify-content:flex-end;gap:4px}
+.icon-btn{width:44px;height:44px;display:inline-grid;place-items:center;background:none;border:0;color:var(--ink);cursor:pointer;position:relative}
+.icon-btn svg{width:19px;height:19px}
+.badge{position:absolute;top:6px;right:5px;min-width:16px;height:16px;border-radius:8px;background:var(--ink);color:var(--bg);font:600 10px/16px var(--sans);text-align:center;padding:0 4px}
+.menu-btn{display:none}
+
+/* Hero */
+.hero{position:relative;height:100vh;min-height:560px;max-height:980px;overflow:hidden;background:#000}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35) contrast(1.08) brightness(.6);transform:scale(1.04);transition:transform 8s ease}
+.slide.on img{transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 60%,var(--bg) 100%)}
+.hero-txt{position:absolute;inset:0;z-index:2;display:grid;place-items:center;text-align:center;padding:0 24px}
+.hero-txt h1{font-size:clamp(38px,6vw,86px);letter-spacing:.06em;font-weight:600}
+.hero-txt p{margin:20px auto 0;max-width:520px;color:#D6D3CC;font-family:var(--serif);font-style:italic;font-weight:300;font-size:20px}
+.dots{position:absolute;z-index:3;right:32px;bottom:28px;display:flex;gap:4px}
+.dots button{width:28px;height:28px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.dots button::before{content:"";width:7px;height:7px;border-radius:50%;background:rgba(237,235,229,.35)}
+.dots button[aria-current="true"]::before{background:var(--ink);box-shadow:0 0 0 3px rgba(237,235,229,.25)}
+
+/* Sections */
+.sec{padding:110px 0}
+.sec-head{text-align:center;margin-bottom:54px}
+.sec-head h2{font-size:clamp(26px,2.8vw,38px)}
+
+/* Manifest */
+.manifest{max-width:820px;margin:0 auto;text-align:center}
+.manifest .story-title{margin-bottom:34px}
+.manifest blockquote{margin:0;color:#CFCCC4}
+.manifest blockquote p{margin:0 0 18px}
+.manifest footer{margin-top:26px;font-family:var(--sans);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+
+/* Collection */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px}
+.tile{text-decoration:none;display:block}
+.tile .ph{aspect-ratio:1/1;overflow:hidden;background:#000}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease,filter .8s ease;filter:brightness(.92)}
+.tile:hover img{transform:scale(1.05);filter:brightness(1.05)}
+.tile .cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:16px;font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+.tile .cap span{color:var(--mute);font-weight:400;letter-spacing:.04em;white-space:nowrap}
+.tile .mat{margin:4px 0 0;font-size:13px;color:var(--mute)}
+.filters{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:-22px 0 46px}
+.filters button{min-height:40px;padding:0 18px;background:none;border:1px solid var(--line);color:var(--mute);font:500 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.filters button[aria-pressed="true"]{border-color:var(--ink);color:var(--ink)}
+
+/* Symbols split */
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:80px;align-items:center}
+.split.rev .media{order:2}
+.split .media{aspect-ratio:5/6;overflow:hidden}
+.split .media img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12) brightness(.9)}
+.sym{display:flex;flex-direction:column;gap:0;margin-top:36px}
+.sym div{border-top:1px solid var(--line);padding:18px 0}
+.sym h3{margin:0 0 4px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.sym p{margin:0;font-family:var(--serif);font-weight:300;font-size:17px;color:#CFCCC4}
+
+/* Light panel: craft + materials */
+.paper{background:var(--paper);color:var(--paper-ink)}
+.paper .eyebrow{color:#8F2A1C}
+.paper .h-sans{color:var(--paper-ink)}
+.craft{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:64px}
+.craft article{display:flex;flex-direction:column;gap:12px}
+.craft img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.craft h3{margin:10px 0 0;font-size:18px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.craft .lead{margin:0;font-family:var(--serif);font-style:italic;font-weight:400;font-size:18px;color:var(--paper-ink)}
+.craft p{margin:0;font-size:15px;color:#3E3B36;line-height:1.7}
+.hr{height:1px;background:var(--paper-line);margin:110px 0}
+.mats{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:72px;align-items:start}
+.mats dl{margin:40px 0 0}
+.mats .row{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:22px 0;border-top:1px solid var(--paper-line)}
+.mats .row:last-child{border-bottom:1px solid var(--paper-line)}
+.mats dt{font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.mats dt span{display:block;margin-top:4px;font-size:11px;font-weight:500;letter-spacing:.18em;color:var(--paper-mute)}
+.mats dd{margin:0;font-size:15px;color:#3E3B36;line-height:1.7}
+.mats figure{margin:0;position:sticky;top:96px}
+.mats figure img{width:100%;aspect-ratio:2/3;object-fit:cover;object-position:50% 25%}
+.mats figcaption{margin-top:14px;font-family:var(--serif);font-style:italic;font-size:16px;color:var(--paper-mute)}
+
+/* Band */
+.band{height:64vh;min-height:380px;background:url(images/steppe-rot.jpg) center/cover fixed;filter:grayscale(1) brightness(.5)}
+.band-txt{height:64vh;min-height:380px;margin-top:-64vh;position:relative;display:grid;place-items:center;text-align:center;padding:0 24px}
+.band-txt p{font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(24px,3vw,42px);line-height:1.3;max-width:900px;margin:0}
+@media (hover:none){.band{background-attachment:scroll}}
+
+/* Pill & contact */
+.pill{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 8px 0 20px;margin-top:22px;border-radius:999px;background:#1E1D1B;border:1px solid var(--line);text-decoration:none;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.pill i{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-style:normal}
+.pill:hover{border-color:var(--mute)}
+.facts{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:2px;font-size:15px;color:#CFCCC4}
+
+/* Signup */
+.signup{max-width:520px;margin:0 auto;text-align:center}
+.signup h2{font-size:clamp(20px,2vw,24px)}
+.signup .sub{margin:12px 0 34px;font-family:var(--serif);font-style:italic;font-size:17px;color:var(--mute)}
+.signup form{display:flex;flex-direction:column;gap:12px;text-align:left}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.field input{width:100%;min-height:46px;padding:0 14px;background:#F4F2EE;border:1px solid #F4F2EE;color:#111;font:400 14px var(--sans)}
+.field input::placeholder{color:#6B6862}
+.field input:focus{outline:2px solid var(--ink);outline-offset:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#C9C6BE;margin-top:4px}
+.check input{width:18px;height:18px;margin:2px 0 0;accent-color:#EDEBE5;flex:none}
+.submit{min-height:50px;margin-top:6px;background:#CFCBC3;color:#111;border:0;font:600 13px var(--sans);letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.submit:hover{background:var(--ink)}
+.thanks{padding:40px 0}
+.thanks h3{font-size:22px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px}
+
+/* Footer */
+.ftr{border-top:1px solid var(--line);padding:46px 0 34px;font-size:13px;color:var(--mute)}
+.ftr-top{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.ftr a{text-decoration:none}
+.ftr a:hover{color:var(--ink)}
+.ftr nav{display:flex;gap:30px;flex-wrap:wrap;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+.ftr-bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:34px;font-size:12px}
+
+/* Drawer */
+.drawer{position:fixed;inset:0;z-index:30;background:rgba(11,11,10,.98);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+.drawer a{font-size:22px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.drawer .close{position:absolute;top:14px;right:18px}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.slide,.slide img{transition:none}}
+
+@media (max-width:900px){
+  .nav{display:none}.menu-btn{display:inline-grid}
+  .hdr-in{padding:10px 14px}
+  .grid3{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
+  .tile .cap{flex-direction:column;gap:2px;font-size:12px}
+  .split,.split.rev,.mats{grid-template-columns:1fr;gap:40px}
+  .split.rev .media{order:0}
+  .craft{grid-template-columns:1fr;gap:56px}
+  .mats figure{position:static}
+  .mats .row{grid-template-columns:1fr;gap:6px}
+  .sec{padding:80px 0}
+  .hr{margin:80px 0}
+  .wrap{padding:0 20px}
+  .story{font-size:18px}
+}
+@media (max-width:480px){.row2{grid-template-columns:1fr}.icon-hide{display:none}}
+</style>
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <div style="display:flex;align-items:center">
+      <button class="icon-btn menu-btn" id="menuOpen" aria-label="Menü öffnen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a href="#kollektion">Kollektion</a>
+        <a href="#handwerk">Handwerk</a>
+        <a href="#materialien">Materialien</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+    </div>
+    <a href="#top" class="brand" aria-label="RIDI Startseite">
+      <span class="brand-row"><img src="images/logo-white.png" alt=""><b>RIDI</b></span>
+      <small>MONGOLIAN PLATEAU</small>
+    </a>
+    <div class="icons">
+      <button class="icon-btn icon-hide" aria-label="Suche">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+      </button>
+      <button class="icon-btn icon-hide" aria-label="Konto">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/></svg>
+      </button>
+      <button class="icon-btn" aria-label="Warenkorb, 0 Artikel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="badge">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <button class="icon-btn close" id="menuClose" aria-label="Menü schließen">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <a href="#kollektion">Kollektion</a>
+  <a href="#handwerk">Handwerk</a>
+  <a href="#materialien">Materialien</a>
+  <a href="#kontakt">Kontakt</a>
+</div>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="top" aria-label="Einführung">
+  <div class="slide on"><img src="images/hero.jpg" alt=""></div>
+  <div class="slide"><img src="images/finishing.jpg" alt=""></div>
+  <div class="slide"><img src="images/horses.jpg" alt=""></div>
+  <div class="hero-txt">
+    <div>
+      <h1 class="h-sans">Die Wildnis tragen</h1>
+      <p>Zeitgenössischer Schmuck vom Mongolischen Plateau</p>
+    </div>
+  </div>
+  <div class="dots" role="group" aria-label="Bild auswählen">
+    <button aria-label="Bild 1" aria-current="true"></button>
+    <button aria-label="Bild 2" aria-current="false"></button>
+    <button aria-label="Bild 3" aria-current="false"></button>
+  </div>
+</section>
+
+<!-- MANIFEST (Story, Serif) -->
+<section class="sec" id="geschichte">
+  <div class="wrap">
+    <div class="manifest rv">
+      <p class="eyebrow">Unsere Geschichte</p>
+      <h2 class="story-title">Schmuck sollte mehr tragen als Zierde: <em>Erinnerung, Handwerk und kulturelle Kontinuität.</em></h2>
+      <blockquote class="story">
+        <p>„Auf dem Mongolischen Plateau aufzuwachsen hieß, die Nomadenkultur ganz selbstverständlich im Alltag zu erleben. Erst nachdem ich fortgegangen war, begann ich zu sehen, was immer schon da gewesen war.“</p>
+        <p>„Die Kunsthandwerker haben mir gezeigt: Kultur überlebt nicht, weil sie unverändert bewahrt wird – sondern weil jede Generation sie neu interpretiert.“</p>
+        <footer>Gründung von RIDI</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- KOLLEKTION -->
+<section class="sec" id="kollektion" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head rv"><h2 class="h-sans">Kollektion</h2></div>
+    <div class="filters rv" role="group" aria-label="Kollektion filtern">
+      <button aria-pressed="true" data-f="alle">Alle</button>
+      <button aria-pressed="false" data-f="ring">Ringe</button>
+      <button aria-pressed="false" data-f="kette">Ketten</button>
+      <button aria-pressed="false" data-f="armband">Armbänder</button>
+    </div>
+    <div class="grid3">
+      <a href="#kontakt" class="tile rv" data-cat="ring"><div class="ph"><img src="images/p18.jpg" alt="Silberring mit gewebter Struktur" loading="lazy"></div><div class="cap">Gewebter Ring <span>€ 189</span></div><p class="mat">Sterlingsilber, handveredelt</p></a>
+      <a href="#kontakt" class="tile rv" data-cat="ring"><div class="ph"><img src="images/p19.jpg" alt="Silberring mit fließendem Wellenmotiv" loading="lazy"></div><div class="cap">Wellenring <span>€ 245</span></div><p class="mat">Sterlingsilber, handveredelt</p></a>
+      <a href="#kontakt" class="tile rv" data-cat="ring"><div class="ph"><img src="images/p20.jpg" alt="Silberring mit drei verschlungenen Spiralen" loading="lazy"></div><div class="cap">Spiralring <span>€ 290</span></div><p class="mat">Sterlingsilber, handveredelt</p></a>
+      <a href="#kontakt" class="tile rv" data-cat="kette"><div class="ph"><img src="images/p23.jpg" alt="Gewebte Halskette mit Silberanhänger" loading="lazy"></div><div class="cap">Silberanhänger <span>€ 480</span></div><p class="mat">Silber, Naturstein, Webband</p></a>
+      <a href="#kontakt" class="tile rv" data-cat="kette"><div class="ph"><img src="images/p22.jpg" alt="Halskette mit bunten Natursteinperlen" loading="lazy"></div><div class="cap">Steppen-Halskette <span>€ 620</span></div><p class="mat">Silber, Natursteinperlen, Webband</p></a>
+      <a href="#kontakt" class="tile rv" data-cat="armband"><div class="ph"><img src="images/p21.jpg" alt="Breites, modulares Silberarmband" loading="lazy"></div><div class="cap">Kombinationsarmband <span>€ 1.750</span></div><p class="mat">Sterlingsilber, modulare Handarbeit</p></a>
+      <a href="#kontakt" class="tile rv" data-cat="armband"><div class="ph"><img src="images/p24.jpg" alt="Silbernes Gliederarmband" loading="lazy" style="filter:grayscale(1) brightness(.88)"></div><div class="cap">Gliederarmband <span>€ 540</span></div><p class="mat">Sterlingsilber</p></a>
+      <a href="#kontakt" class="tile rv" data-cat="armband"><div class="ph"><img src="images/p25.jpg" alt="Armband mit Silberperlen an Lederband" loading="lazy"></div><div class="cap">Silberelemente <span>€ 720</span></div><p class="mat">Silber, Lederband</p></a>
+      <a href="#kontakt" class="tile rv" data-cat="kette"><div class="ph"><img src="images/pendant.jpg" alt="Traditioneller Silberschmuck mit Koralle" loading="lazy"></div><div class="cap">Unikat <span>Auf Anfrage</span></div><p class="mat">Silber, Koralle</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- FORMENSPRACHE -->
+<section class="sec" id="formensprache" style="padding-top:40px">
+  <div class="wrap split">
+    <div class="media rv"><img src="images/steppe-rot.jpg" alt="Grüne Steppenhügel unter weitem Himmel" loading="lazy"></div>
+    <div class="rv">
+      <p class="eyebrow">Formensprache</p>
+      <h2 class="story-title">Nicht der Hintergrund der Marke – <em>sondern die Welt, zu der sie gehört.</em></h2>
+      <div class="sym">
+        <div><h3>Khamar Ugalz · Fluss</h3><p>Fluss erinnert uns daran, dass Kultur nie stillsteht – sie entwickelt sich weiter.</p></div>
+        <div><h3>Ulzii-Knoten · Kontinuität</h3><p>Der unsichtbare Faden, der Vergangenheit, Gegenwart und Zukunft verbindet.</p></div>
+        <div><h3>Tiermotiv · Schutz</h3><p>Schutz nicht als Abwehr, sondern als Kraft, Tradition weiterzutragen.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HANDWERK + MATERIALIEN (light panel) -->
+<div class="paper">
+  <section class="sec" id="handwerk">
+    <div class="wrap">
+      <div class="rv" style="max-width:760px">
+        <p class="eyebrow">Handwerk als Fortsetzung</p>
+        <h2 class="h-sans" style="font-size:clamp(26px,2.8vw,38px)">Tradition lebt in den Händen derer, die sie ausüben</h2>
+      </div>
+      <div class="craft">
+        <article class="rv">
+          <img src="images/weaving.jpg" alt="Handgewebter, verzierter Pferdesattel" loading="lazy">
+          <h3>Handweberei</h3>
+          <p class="lead">Wissen, von Hand zu Hand weitergegeben.</p>
+          <p>Jede gewebte Struktur entsteht von Hand, mit über Generationen verfeinerten Techniken. Geduld und Präzision zählen mehr als Tempo – so behält jedes Stück die Handschrift seines Machers.</p>
+        </article>
+        <article class="rv">
+          <img src="images/finishing.jpg" alt="Nahaufnahme einer handpolierten Silberoberfläche" loading="lazy">
+          <h3>Handveredelung</h3>
+          <p class="lead">Zeit, eingeschrieben in jede Oberfläche.</p>
+          <p>Jede Silberoberfläche wird einzeln veredelt. Die feinen Unterschiede lassen sich industriell nicht nachahmen – sie prägen den Charakter des Stücks und altern mit seiner Trägerin.</p>
+        </article>
+        <article class="rv">
+          <img src="images/pendant.jpg" alt="Traditioneller Silberanhänger mit roten Korallensteinen" loading="lazy">
+          <h3>Zusammenarbeit</h3>
+          <p class="lead">Eine lebendige Kooperation.</p>
+          <p>RIDI arbeitet im gesamten Entwurfs- und Herstellungsprozess mit traditionellen Kunsthandwerkern der Inneren Mongolei. Ihr Wissen ist keine Inspiration aus der Vergangenheit, sondern aktiver Teil jeder neuen Kollektion.</p>
+        </article>
+      </div>
+
+      <div class="hr" id="materialien"></div>
+
+      <div class="mats">
+        <div class="rv">
+          <p class="eyebrow">Material, Erinnerung &amp; Schmuck</p>
+          <h2 class="h-sans" style="font-size:clamp(26px,2.8vw,38px)">Vertraute Materialien der Steppe, neu gedacht</h2>
+          <dl>
+            <div class="row"><dt>Silber<span>Schmuck</span></dt><dd>Silberschmuck drückte in der Mongolei Wohlstand, Familienstand und Identität aus. RIDI übersetzt diese Sprache in handgefertigtes Sterlingsilber.</dd></div>
+            <div class="row"><dt>Naturstein<span>Landschaft</span></dt><dd>Farben, Texturen und natürliche Variationen holen die Landschaft in den Schmuck – eine fühlbare Verbindung zwischen Trägerin und Land.</dd></div>
+            <div class="row"><dt>Rosshaar<span>Klang &amp; Erinnerung</span></dt><dd>[TEXT ZU ROSSHAAR – im Portfolio fehlt hierzu noch eine eigene Beschreibung]</dd></div>
+            <div class="row"><dt>Handweberei<span>Verbindung</span></dt><dd>Knoten, Wiederholung und Handarbeit verwandeln einzelne Materialien in Beziehungen – Wissen, das nicht nur bewahrt, sondern weitergeführt wird.</dd></div>
+            <div class="row"><dt>Wolle &amp; Kamelhaar<span>Alltag</span></dt><dd>Natürlich, warm und langlebig – Alltagsmaterialien der Steppe, verwandelt in Objekte persönlichen Ausdrucks.</dd></div>
+          </dl>
+        </div>
+        <figure class="rv">
+          <img src="images/portrait.jpg" alt="Frau in traditioneller mongolischer Festtracht mit reichem Silberschmuck" loading="lazy">
+          <figcaption>Schmuck war stets eine sichtbare Sprache von Wert, Identität und Zugehörigkeit.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- BAND -->
+<div class="band" role="img" aria-label="Weite Steppenlandschaft"></div>
+<div class="band-txt"><p>Kultur bewahrt man nicht, indem man zurückblickt – sondern indem man sie durch zeitgenössisches Handwerk fortführt.</p></div>
+
+<!-- KONTAKT -->
+<section class="sec" id="kontakt">
+  <div class="wrap split">
+    <div class="media rv"><img src="images/horses.jpg" alt="Pferde in der Steppe" loading="lazy"></div>
+    <div class="rv">
+      <p class="eyebrow">Atelier — Showroom</p>
+      <h2 class="h-sans" style="font-size:clamp(26px,2.6vw,34px)">Besuchen Sie uns</h2>
+      <ul class="facts">
+        <li>[STRASSE UND HAUSNUMMER]</li>
+        <li>[PLZ] Berlin</li>
+        <li><a href="tel:[TELEFON]">[TELEFON]</a></li>
+        <li><a href="mailto:[E-MAIL]">[E-MAIL]</a></li>
+        <li style="margin-top:12px">[ÖFFNUNGSZEITEN]</li>
+        <li>oder nach Vereinbarung</li>
+      </ul>
+      <a href="mailto:[E-MAIL]" class="pill">Termin anfragen <i aria-hidden="true">→</i></a>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNUP -->
+<section class="sec" style="padding-top:20px">
+  <div class="wrap">
+    <div class="signup rv">
+      <div id="formWrap">
+        <h2 class="h-sans">Neue Kollektionen zuerst erfahren</h2>
+        <p class="sub">Ein Brief aus der Steppe – nur, wenn es Neues gibt.</p>
+        <form id="signupForm">
+          <div class="row2">
+            <div class="field"><label class="sr" for="vn">Vorname</label><input id="vn" name="vorname" placeholder="Vorname" autocomplete="given-name" required></div>
+            <div class="field"><label class="sr" for="nn">Nachname</label><input id="nn" name="nachname" placeholder="Nachname" autocomplete="family-name" required></div>
+          </div>
+          <div class="field"><label class="sr" for="em">E-Mail</label><input id="em" type="email" name="email" placeholder="E-Mail" autocomplete="email" required></div>
+          <label class="check"><input type="checkbox" required> <span>Ich möchte über neue Kollektionen informiert werden und habe die <a href="#datenschutz">Datenschutzerklärung</a> gelesen.</span></label>
+          <button class="submit" type="submit">Anmelden</button>
+        </form>
+      </div>
+      <div class="thanks" id="thanks" hidden role="status">
+        <h3>Vielen Dank</h3>
+        <p style="color:#C9C6BE;margin:0;font-family:var(--serif);font-style:italic;font-size:17px">Wir melden uns, sobald die neue Kollektion erscheint.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-top">
+      <nav aria-label="Fußzeile">
+        <a href="#kontakt">Kontakt</a>
+        <a href="#impressum">Impressum</a>
+        <a href="#datenschutz">Datenschutz</a>
+        <a href="#agb">AGB</a>
+      </nav>
+      <a href="https://www.instagram.com/" style="font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase">↗ Folgen Sie uns</a>
+    </div>
+    <div class="ftr-bot">
+      <span>© 2026 RIDI · Zeitgenössischer Schmuck vom Mongolischen Plateau</span>
+      <span>Alle Preise inkl. MwSt.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+var hdr=document.getElementById('hdr');
+function onScroll(){hdr.classList.toggle('solid',window.scrollY>40)}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+var slides=[].slice.call(document.querySelectorAll('.slide')),dots=[].slice.call(document.querySelectorAll('.dots button')),cur=0,timer;
+function show(i){slides[cur].classList.remove('on');dots[cur].setAttribute('aria-current','false');cur=i;slides[cur].classList.add('on');dots[cur].setAttribute('aria-current','true')}
+function auto(){clearInterval(timer);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(function(){show((cur+1)%slides.length)},6000)}
+dots.forEach(function(d,i){d.addEventListener('click',function(){show(i);auto()})});auto();
+
+var fb=[].slice.call(document.querySelectorAll('.filters button')),tiles=[].slice.call(document.querySelectorAll('.tile'));
+fb.forEach(function(b){b.addEventListener('click',function(){
+  fb.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  tiles.forEach(function(t){t.hidden=!(b.dataset.f==='alle'||t.dataset.cat===b.dataset.f)});
+})});
+
+var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+
+var dr=document.getElementById('drawer');
+document.getElementById('menuOpen').addEventListener('click',function(){dr.hidden=false});
+document.getElementById('menuClose').addEventListener('click',function(){dr.hidden=true});
+dr.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){dr.hidden=true})});
+
+document.getElementById('signupForm').addEventListener('submit',function(e){e.preventDefault();document.getElementById('formWrap').hidden=true;document.getElementById('thanks').hidden=false});
+</script>
+</body>
+</html>
